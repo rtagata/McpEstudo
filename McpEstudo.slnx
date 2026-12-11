@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="McpEstudo.Cliente/McpEstudo.Cliente.csproj" />
+  <Project Path="McpEstudo.Tests/McpEstudo.Tests.csproj" />
   <Project Path="McpEstudo/McpEstudo.csproj" />
 </Solution>

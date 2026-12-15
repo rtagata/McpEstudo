@@ -1,0 +1,21 @@
+# ============================================================
+# PASSO 8 - DOCKER COMPOSE
+# Sobe o servidor MCP HTTP em container: porta 5100,
+# chave por variavel de ambiente e volume para o SQLite
+# sobreviver fora do container descartavel.
+# ============================================================
+services:
+  mcp-http:
+    build:
+      context: .
+      dockerfile: McpEstudo.HttpServer/Dockerfile
+    ports:
+      - "5100:5100"
+    environment:
+      - MCP_API_KEY=estudo-segredo-123
+      - ConnectionStrings__Estudo=Data Source=/app/dados/estudo.db
+    volumes:
+      - mcp-dados:/app/dados
+
+volumes:
+  mcp-dados:
